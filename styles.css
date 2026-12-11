@@ -21,6 +21,7 @@
 html, body {
   margin: 0;
   height: 100%;
+  overflow: hidden;
   background: var(--bg);
   color: var(--ink);
   font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
@@ -36,8 +37,7 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid #191919; outli
 .app {
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  height: 100dvh;
+  height: 100%;
   max-width: 520px;
   margin: 0 auto;
   background: var(--bg);
