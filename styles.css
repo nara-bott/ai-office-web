@@ -110,7 +110,7 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid #191919; outli
   border-bottom: 1px solid var(--line);
 }
 .tab {
-  height: 38px; border-radius: 10px; font-size: 13px; font-weight: 700;
+  height: 38px; border-radius: 10px; font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em;
   color: #6b7079; background: #f4f5f6;
 }
 .tab.is-active { background: #191919; color: #fff; }
@@ -137,7 +137,9 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid #191919; outli
 .thread {
   flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
   padding: 12px 12px 8px; display: flex; flex-direction: column; gap: 10px;
+  scrollbar-width: none;
 }
+.thread::-webkit-scrollbar { width: 0; height: 0; }
 .thread--room { padding-top: 10px; }
 
 .room-head {
@@ -222,7 +224,7 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid #191919; outli
 
 .composer {
   background: var(--surface); border-top: 1px solid var(--line);
-  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  padding: 10px 12px calc(14px + env(safe-area-inset-bottom));
   display: flex; flex-direction: column; gap: 8px;
 }
 .composer__row { display: flex; align-items: flex-end; gap: 8px; }
