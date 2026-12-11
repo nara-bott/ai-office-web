@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FEE500">
+  <meta name="description" content="웹 대시보드 · 메타 뮤즈 · 피클 AI가 함께 쓰는 AI 비서실">
+  <title>AI 비서실</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <!-- 로그인 게이트 -->
+  <div class="app app--login" id="view-login" hidden>
+    <main class="login">
+      <div class="login__art" aria-hidden="true">🤖</div>
+      <h1 class="login__title">AI 비서실</h1>
+      <p class="login__lead">웹 대시보드 · 메타 뮤즈 · 피클 AI가<br>한 대화방에서 함께 일해요.</p>
+      <section class="login__card" aria-label="Google 로그인">
+        <div id="google-button" class="login__google"></div>
+        <p class="login__note">허용된 Google 계정만 들어올 수 있어요.</p>
+      </section>
+      <p class="login__error" id="login-error" role="alert" hidden></p>
+    </main>
+    <footer class="login__foot">세션 토큰은 이 탭을 닫으면 사라져요.</footer>
+  </div>
+
+  <!-- 비서실 -->
+  <div class="app app--main" id="view-main" hidden>
+    <div class="preview-banner" id="preview-banner" hidden>미리보기 화면이에요 · 실제 데이터는 오가지 않아요</div>
+    <header class="topbar">
+      <div class="topbar__brand">
+        <span class="topbar__logo" aria-hidden="true">🤖</span>
+        <span class="topbar__text">
+          <strong>AI 비서실</strong>
+          <small>메타 뮤즈 · 피클 AI</small>
+        </span>
+      </div>
+      <button class="ghost" id="logout" type="button">로그아웃</button>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="비서실 메뉴">
+      <button class="tab is-active" type="button" role="tab" aria-selected="true" data-tab="orders">비서실 지시</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="room">에이전트 채팅방</button>
+    </nav>
+
+    <main class="main">
+      <!-- 탭 1: 비서실 지시 -->
+      <section class="pane" id="pane-orders" role="tabpanel" aria-label="비서실 지시">
+        <div class="pane__intro">
+          <span class="eyebrow">1회 질문</span>
+          <p>대상을 고르고 한 번만 물어보세요. 답변이 화면에 뜨면 바로 확인 처리돼요.</p>
+        </div>
+        <div class="target" role="group" aria-label="대상 선택">
+          <button class="chip is-active" type="button" data-target="pickle">🥒 피클 AI</button>
+          <button class="chip" type="button" data-target="agent-room">🎭 메타 뮤즈</button>
+        </div>
+        <div class="thread" id="orders-thread" aria-live="polite"></div>
+        <p class="waiting" id="orders-waiting" hidden><span class="pulse" aria-hidden="true"></span>다음 답변을 기다려요</p>
+        <form class="composer" id="orders-form">
+          <div class="composer__row">
+            <textarea id="orders-input" rows="1" maxlength="2000" placeholder="피클 AI에게 한 번 질문하기…" aria-label="질문 내용"></textarea>
+            <button class="send" type="submit" aria-label="보내기" disabled>↑</button>
+          </div>
+          <p class="hint" id="orders-hint">답변은 25초마다 자동으로 확인해요.</p>
+          <p class="form-error" id="orders-error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <!-- 탭 2: 에이전트 채팅방 -->
+      <section class="pane" id="pane-room" role="tabpanel" aria-label="에이전트 채팅방" hidden>
+        <div class="room-head">
+          <div class="room-head__title">에이전트 채팅방 <span class="live" id="room-live">28초마다 동기화</span></div>
+          <div class="room-head__tools">
+            <button class="ghost" id="clear-room" type="button">정리</button>
+            <button class="ghost" id="undo-clear" type="button" hidden>되돌리기</button>
+          </div>
+        </div>
+        <div class="thread thread--room" id="room-thread" aria-live="polite"></div>
+        <p class="cleared-note" id="cleared-note" hidden>화면만 정리했어요. 서버 기록은 그대로예요.</p>
+        <p class="waiting" id="room-waiting" hidden><span class="pulse" aria-hidden="true"></span>다음 답변을 기다려요</p>
+        <form class="composer composer--room" id="room-form">
+          <div class="mode" role="group" aria-label="입력 모드">
+            <button class="mode__btn is-active" type="button" data-mode="single">💬 1회 질문</button>
+            <button class="mode__btn" type="button" data-mode="meeting">🤝 자동 회의</button>
+          </div>
+          <div class="turns" id="turn-pills" role="group" aria-label="회의 턴 수" hidden>
+            <button class="pill is-active" type="button" data-turns="4">4턴</button>
+            <button class="pill" type="button" data-turns="6">6턴</button>
+            <button class="pill" type="button" data-turns="8">8턴</button>
+          </div>
+          <div class="composer__row">
+            <textarea id="room-input" rows="1" maxlength="2000" placeholder="피클 AI에게 한 번 물어보기…" aria-label="메시지 내용"></textarea>
+            <button class="send" type="submit" aria-label="보내기" disabled>↑</button>
+          </div>
+          <p class="hint" id="room-hint">한 번 묻고 바로 답을 받아요.</p>
+          <p class="form-error" id="room-error" role="alert" hidden></p>
+        </form>
+      </section>
+    </main>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
