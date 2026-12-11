@@ -16,7 +16,14 @@
 </head>
 <body>
   <div class="phone">
-    <iframe src="index.html?preview=1" title="AI 비서실 390px 미리보기"></iframe>
+    <iframe id="phone-frame" src="index.html?preview=1" title="AI 비서실 390px 미리보기"></iframe>
   </div>
+  <script>
+    // QA용 캐시 버스터: preview-390.html?v=3 처럼 넘기면 iframe에도 같은 버전을 붙입니다.
+    (function () {
+      var v = new URLSearchParams(location.search).get('v');
+      if (v) document.getElementById('phone-frame').src = 'index.html?preview=1&v=' + encodeURIComponent(v);
+    })();
+  </script>
 </body>
 </html>
